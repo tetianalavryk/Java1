@@ -10,33 +10,68 @@ public class Main {
         int quantity = 4;
         boolean hasDiscount = true;
 
-        double totalPrice = quantity * pricePerUnit;
-        double totalWeight = quantity * weightPerUnit;
+        double totalPrice = getTotalPrice(quantity, pricePerUnit);
+        System.out.println("Total price = " + totalPrice);
 
-        int delivery;
-            if (totalWeight <= 2) {
-            delivery = 5;
-            } else {
-            delivery = 12;
-            }
+        double totalWeight = getTotalWeight(quantity, weightPerUnit);
+        System.out.println("Total weight = " + totalWeight);
 
-        double discount = 0;
-        if (hasDiscount == true && totalPrice > 50) {
-            discount = totalPrice*0.10;
+        int deliveryCost = getDeliveryCost(totalWeight);
+        System.out.println("Delivery = " + deliveryCost);
+
+        double discount = getDiscount(hasDiscount, totalPrice);
+        System.out.println("Discount = " + discount);
+
+        double duty = getDuty(hasDiscount, totalPrice, discount);
+        System.out.println("Duty = " + duty);
+
+        double finalPrice = getFinalPriceForOrder(totalPrice, discount, deliveryCost, duty);
+        System.out.println("Final Price = " + finalPrice);
+    }
+
+
+    //стоимость товаров
+    public static double getTotalPrice(int quantity, double pricePerUnit) {
+        return quantity * pricePerUnit;
+    }
+
+
+    //общий вес заказа
+    public static double getTotalWeight(int quantity, double weightPerUnit) {
+        return quantity * weightPerUnit;
+    }
+
+
+    //цена доставки
+    public static int getDeliveryCost(double totalWeight) {
+        if (totalWeight <= 2) {
+            return 5;
+        } else {
+            return 12;
         }
+    }
 
-        double duty = 0;
-            if (totalPrice - discount > 100 && hasDiscount == false) {
-            duty = (totalPrice - discount) * 0.10;
-            }
 
-        double finalPrice = totalPrice - discount + delivery + duty;
+    //скидка на товары
+    public static double getDiscount(boolean hasDiscount, double totalPrice) {
+        if (totalPrice > 50 && hasDiscount == true) {
+            return totalPrice * 0.10;
+        } else {
+            return 0;
+        }
+    }
 
-        System.out.println("total price = " + totalPrice);
-        System.out.println("total weight = " + totalWeight);
-        System.out.println("delivery = " + delivery);
-        System.out.println("discount = " + discount);
-        System.out.println("duty = " + duty);
-        System.out.println("finalPrice = " + finalPrice);
+    //расчет пошлины
+    public static double getDuty(boolean hasDiscount, double totalPrice, double discount) {
+        if (totalPrice - discount > 100 && hasDiscount == false) {
+            return (totalPrice - discount) * 0.10;
+        } else {
+            return 0;
+        }
+    }
+
+    //итоговая сумма к оплате
+    public static double getFinalPriceForOrder(double totalPrice, double discount, int deliveryCost, double duty) {
+        return totalPrice - discount + deliveryCost + duty;
     }
 }
